@@ -1,0 +1,128 @@
+<template>
+    <lightning-card title="GTSE Test Harness" icon-name="utility:flow">
+
+        <!-- CCS Selector -->
+        <div class="slds-p-around_medium">
+            <h2 class="slds-text-heading_small slds-m-bottom_small">1. Select a CCS Record</h2>
+            <lightning-record-picker
+                label="CCS Record"
+                object-api-name="Contracted_Charge_Serial__c"
+                placeholder="Search CCS records..."
+                onchange={handleCCSChange}>
+            </lightning-record-picker>
+
+            <template if:true={selectedCCS}>
+                <div class="slds-box slds-m-top_small slds-theme_shade">
+                    <p><strong>CCS:</strong> {selectedCCS.Name}</p>
+                    <p><strong>Current State:</strong>
+                        <lightning-badge label={selectedCCS.Composite_State__c}></lightning-badge>
+                    </p>
+                    <p><strong>Last Event:</strong> {selectedCCS.Last_Transition_Event__c}</p>
+                    <template if:true={selectedCCS.Is_Conflicted__c}>
+                        <lightning-badge label="CONFLICTED" class="slds-theme_error"></lightning-badge>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <hr/>
+
+        <!-- Event Form -->
+        <div class="slds-p-around_medium">
+            <h2 class="slds-text-heading_small slds-m-bottom_small">2. Fire an Event</h2>
+            <lightning-combobox
+                name="eventSource"
+                label="Event Source"
+                value={eventSource}
+                options={eventSourceOptions}
+                onchange={handleSourceChange}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <lightning-combobox
+                name="eventType"
+                label="Event Type"
+                value={eventType}
+                options={filteredEventTypeOptions}
+                onchange={handleEventTypeChange}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <lightning-textarea
+                name="payload"
+                label="Payload (JSON)"
+                value={payloadJson}
+                onchange={handlePayloadChange}
+                placeholder={payloadPlaceholder}
+                class="slds-m-bottom_small">
+            </lightning-textarea>
+
+            <lightning-button
+                label="Fire Event"
+                variant="brand"
+                onclick={handleFireEvent}
+                disabled={isFireDisabled}>
+            </lightning-button>
+        </div>
+
+        <!-- Result Panel -->
+        <template if:true={lastResult}>
+            <hr/>
+            <div class="slds-p-around_medium">
+                <h2 class="slds-text-heading_small slds-m-bottom_small">3. Result</h2>
+                <div class={resultCardClass}>
+                    <p><strong>Status:</strong> {resultStatusLabel}</p>
+                    <p><strong>New State:</strong> {lastResult.newState}</p>
+                    <template if:true={lastResult.actions}>
+                        <p><strong>Actions:</strong> {actionsLabel}</p>
+                    </template>
+                    <template if:true={lastResult.conflictId}>
+                        <p><strong>Conflict Raised:</strong> {lastResult.conflictId}</p>
+                    </template>
+                    <template if:false={lastResult.success}>
+                        <p><strong>Error:</strong> {lastResult.errorMessage}</p>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Transition Log Table -->
+        <template if:true={selectedCCSId}>
+            <hr/>
+            <div class="slds-p-around_medium">
+                <h2 class="slds-text-heading_small slds-m-bottom_small">4. Recent Transition Log</h2>
+                <template if:true={hasLogs}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={transitionLogsData}
+                        columns={logColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+                <template if:false={hasLogs}>
+                    <p>No transitions logged yet.</p>
+                </template>
+            </div>
+        </template>
+
+        <!-- Conflict Panel -->
+        <template if:true={selectedCCSId}>
+            <hr/>
+            <div class="slds-p-around_medium">
+                <h2 class="slds-text-heading_small slds-m-bottom_small">5. Open Conflicts</h2>
+                <template if:true={hasConflicts}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={openConflictsData}
+                        columns={conflictColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+                <template if:false={hasConflicts}>
+                    <p class="slds-text-color_success">No open conflicts.</p>
+                </template>
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

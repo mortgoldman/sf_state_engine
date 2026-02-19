@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Conflict_Type__c</fullName>
+    <label>Conflict Type</label>
+    <type>Picklist</type>
+    <required>true</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Link_Break</fullName><label>Link Break</label><default>false</default></value>
+            <value><fullName>Detail_Mismatch</fullName><label>Detail Mismatch</label><default>false</default></value>
+            <value><fullName>Cancelled_WO_Conflict</fullName><label>Cancelled WO Conflict</label><default>false</default></value>
+            <value><fullName>Invalid_Transition</fullName><label>Invalid Transition</label><default>false</default></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Operational_Substate__c</fullName>
+    <label>Operational Substate</label>
+    <type>Picklist</type>
+    <required>true</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>None</fullName><label>None</label><default>true</default></value>
+            <value><fullName>Pending_Install</fullName><label>Pending Install</label><default>false</default></value>
+            <value><fullName>Pending_Removal</fullName><label>Pending Removal</label><default>false</default></value>
+            <value><fullName>Pending_Swap</fullName><label>Pending Swap</label><default>false</default></value>
+            <value><fullName>Pending_Relo</fullName><label>Pending Relo</label><default>false</default></value>
+            <value><fullName>Pending_Repo</fullName><label>Pending Repo</label><default>false</default></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <type>Picklist</type>
+    <required>true</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Open</fullName><label>Open</label><default>true</default></value>
+            <value><fullName>Under_Review</fullName><label>Under Review</label><default>false</default></value>
+            <value><fullName>Resolved</fullName><label>Resolved</label><default>false</default></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
