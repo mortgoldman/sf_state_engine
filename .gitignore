@@ -1,0 +1,16 @@
+# Salesforce DX generated files
+.sfdx/
+.sf/
+
+# VS Code
+.vscode/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
