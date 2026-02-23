@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contracted_Site__c</fullName>
+    <label>Contracted Site</label>
+    <type>Lookup</type>
+    <referenceTo>qSite__c</referenceTo>
+    <relationshipLabel>CCS (Contracted Site)</relationshipLabel>
+    <relationshipName>CCS_Contracted_Site</relationshipName>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>
