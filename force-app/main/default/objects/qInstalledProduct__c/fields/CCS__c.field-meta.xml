@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCS__c</fullName>
+    <label>CCS</label>
+    <type>Lookup</type>
+    <referenceTo>Contracted_Charge_Serial__c</referenceTo>
+    <relationshipLabel>Installed Products</relationshipLabel>
+    <relationshipName>Installed_Products</relationshipName>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

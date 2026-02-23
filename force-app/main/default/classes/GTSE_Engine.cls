@@ -44,7 +44,12 @@ public with sharing class GTSE_Engine {
 
         Map<Id, Contracted_Charge_Serial__c> ccsMap = new Map<Id, Contracted_Charge_Serial__c>(
             [SELECT Id, Name, Base_State__c, Operational_Substate__c, Is_Conflicted__c,
-                    Last_Transition_Event__c
+                    Last_Transition_Event__c,
+                    Transition_Count__c, Conflict_Count__c, Last_Conflict_At__c,
+                    Install_Date__c, Cancel_Date__c, Provisioning_Status__c, Last_Prov_Update__c,
+                    Account__c, Monthly_Rate__c, Contract_Start__c, Contract_End__c,
+                    Serial_Number__c, Contracted_SKU__c, Actual_SKU__c,
+                    Installed_Product__c, Contracted_Site__c, Actual_Site__c
              FROM Contracted_Charge_Serial__c
              WHERE Id IN :ccsIds
              FOR UPDATE]
@@ -110,10 +115,31 @@ public with sharing class GTSE_Engine {
             String toBase = (rule.To_Base_State__c == '*') ? fromBase : rule.To_Base_State__c;
             String toSub  = (rule.To_Operational_Substate__c == '*') ? fromSub : rule.To_Operational_Substate__c;
 
-            // 5. Apply state change to CCS
+            // 5. Apply state change and lifecycle fields to CCS
             ccs.Base_State__c              = toBase;
             ccs.Operational_Substate__c    = toSub;
             ccs.Last_Transition_Event__c   = event.eventType;
+            ccs.Transition_Count__c        = (ccs.Transition_Count__c == null ? 0 : ccs.Transition_Count__c) + 1;
+
+            // Stamp install date the first time the record reaches an Active state
+            if (toBase == 'Active' && ccs.Install_Date__c == null) {
+                ccs.Install_Date__c = Date.today();
+            }
+            // Stamp cancel date the first time the record reaches Terminated
+            if (toBase == 'Terminated' && ccs.Cancel_Date__c == null) {
+                ccs.Cancel_Date__c = Date.today();
+            }
+            // Provisioning status mirrors the operational substate
+            if (toSub != 'None' && toSub != null) {
+                ccs.Provisioning_Status__c = 'Pending';
+            } else if (event.eventSource == 'Provisioning' && toSub == 'None') {
+                ccs.Provisioning_Status__c = 'Provisioned';
+            } else if (toBase == 'Terminated') {
+                ccs.Provisioning_Status__c = 'Decommissioned';
+            }
+            if (event.eventSource == 'Provisioning') {
+                ccs.Last_Prov_Update__c = DateTime.now();
+            }
             ccsToUpdate.add(ccs);
 
             // 6. Build action list for response
@@ -138,7 +164,10 @@ public with sharing class GTSE_Engine {
                 ce.description  = 'Transition rule flagged conflict: ' + rule.DeveloperName +
                                   ' | Event: ' + event.eventType;
                 conflictEntries.add(ce);
-                conflictRaised = true;
+                conflictRaised  = true;
+                ccs.Is_Conflicted__c    = true;
+                ccs.Conflict_Count__c   = (ccs.Conflict_Count__c == null ? 0 : ccs.Conflict_Count__c) + 1;
+                ccs.Last_Conflict_At__c = DateTime.now();
             }
 
             // 9. Build log entry

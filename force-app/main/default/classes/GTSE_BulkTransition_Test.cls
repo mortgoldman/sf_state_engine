@@ -17,16 +17,15 @@ private class GTSE_BulkTransition_Test {
         for (Integer i = 0; i < count; i++) {
             records.add(new Contracted_Charge_Serial__c(
                 Base_State__c           = 'Active',
-                Operational_Substate__c = 'None',
-                SKU__c                  = 'BULK-SKU-' + i
+                Operational_Substate__c = 'None'
             ));
         }
         insert records;
+        Set<Id> ids = new Map<Id, Contracted_Charge_Serial__c>(records).keySet();
         return [SELECT Id, Base_State__c, Operational_Substate__c
                 FROM Contracted_Charge_Serial__c
-                WHERE SKU__c LIKE 'BULK-SKU-%'
-                ORDER BY Name ASC
-                LIMIT :count];
+                WHERE Id IN :ids
+                ORDER BY Name ASC];
     }
 
     // ── Test 1: 200 valid transitions in one transaction ─────────────────────
